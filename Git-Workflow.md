@@ -10,6 +10,7 @@ git checkout master
 ```
 git pull
 ```
+Troubleshooting: If you encounter a merge issue, `git reset --hard origin/master`. This will wipe out all of your changes on the master branch and replace them with the current master branch. Since you shouldn't have any changes on master, removing all of these is fine.
 3. Create your new branch
 ```
 git checkout -b <initials>/<branch-name>
@@ -23,4 +24,12 @@ rake db:migrate # this applies any pending migrations to your database.
 ```
 git status # allows you to see any changes that have occurred
 git stash # stores those changes away (never to be seen again)
+```
+## Rebasing an existing Branch
+### Why?
+One of the benefits of not working on the master branch is that multiple people can develop at the same time. On their own branches, which may get merged before yours completes. Rebasing pulls in their changes and layers yours on top of theirs. Ensuring that your changes will still work in the new version of the app is incredibly important.
+### How?
+1. Fetch all new changes. This will issue a request to git to find all the new changes, but does not apply them.
+```
+git fetch
 ```
