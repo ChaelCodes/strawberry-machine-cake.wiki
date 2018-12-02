@@ -33,3 +33,17 @@ One of the benefits of not working on the master branch is that multiple people 
 ```
 git fetch
 ```
+2. Rebase! This will apply all changes from the master branch, and then start applying your commits one by one.
+```
+git rebase origin/master
+```
+3. If you encounter Merge conflicts while rebasing, that means that you and the code you're merging in have modified the same lines of code. Manually modify the files that have conflicts and add them.
+```
+git add # add files after you've fixed the merge conflicts
+git rebase --continue # continue the rebase
+```
+4. Handle any changes that need to be made locally.
+```
+bundle # installs any new gems
+rake db:migrate # updates local database
+```
