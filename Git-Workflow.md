@@ -47,3 +47,20 @@ git rebase --continue # continue the rebase
 bundle # installs any new gems
 rake db:migrate # updates local database
 ```
+## Creating a Pull Request
+### Why?
+People want to see your code, and you want to see that code on the master branch, and a pull request is the way to get your code from development to production.
+### How?
+1. Stage your changes. This gets them ready to be committed.
+For files that are new to git:
+`git add <filename>`
+For files that are modified:
+`git add -p`
+For files that are removed:
+`git rm <filename>`
+2. Create your commit. This bundles your changes into a unit called a commit.
+`git commit -m "commit message"`
+3. Push your changes to git. Your branch will be viewable in the repository.
+`git push`
+4. Click the link that shows up in your first git push command to create a pull request.
+5. Fill out your pull request.
